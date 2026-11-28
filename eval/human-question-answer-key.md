@@ -1,6 +1,6 @@
 # Human-authored question and answer set
 
-Faizan Ahmed supplied the eight question wordings verbatim. Answers and source locations below were checked against the documents fetched by `corpus/fetch.py`. The official nine-document corpus has now been indexed into the isolated `rahbar-candidate` collection (877 chunks); the human-only evaluation is still pending.
+Faizan Ahmed supplied the eight question wordings verbatim. Answers and source locations below were checked against the documents fetched by `corpus/fetch.py`. The official nine-document corpus has now been indexed into the isolated `rahbar-candidate` collection (877 chunks). One human-only evaluation run completed; measured retrieval and faithfulness scores were weak, as recorded in the report and raw result JSON.
 
 ## 1. Answerable in intent — fee structure
 
@@ -68,4 +68,4 @@ Faizan Ahmed supplied the eight question wordings verbatim. Answers and source l
 
 ## Evaluation status
 
-All eight rows have `origin: human` in `eval/golden.jsonl` and are also isolated in `eval/golden-human.jsonl`; the earlier rows in `human-question-drafts.jsonl` remain AI-drafted. Q1 is scored as must-abstain because the current source lacks the requested fee. The answers and source locations are verified. The official sources are indexed in the candidate collection, but the human-only evaluation has not yet run; no measured answer-quality claim is made for these questions yet.
+All eight rows have `origin: human` in `eval/golden.jsonl` and are also isolated in `eval/golden-human.jsonl`; the earlier rows in `human-question-drafts.jsonl` remain AI-drafted. Q1 is scored as must-abstain because the current source lacks the requested fee. The answers and source locations are verified. The separate human-only run is not a release gate: recall@5 was 0.3333 and faithfulness proxy was 0.1667. Both expected abstentions were correct; several answerable questions received incomplete answers or missed evidence. The raw result is retained at `eval/results/human-questions.json`.

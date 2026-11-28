@@ -1,0 +1,1106 @@
+{
+  "runs": [
+    {
+      "metrics": {
+        "paraphrase_cosine": 0.7745855605138614,
+        "unrelated_cosine": 0.5356782865388848,
+        "cosine_gap": 0.23890727397497658,
+        "embedding_seconds_per_text": 0.057573751155561896,
+        "embedding_max_difference": 0.0,
+        "recall_at_3": 0.3333333333333333,
+        "noisy_recall_at_3": 0.4166666666666667,
+        "noise_delta_recall_at_3": 0.08333333333333337,
+        "recall_at_5": 0.3333333333333333,
+        "noisy_recall_at_5": 0.4166666666666667,
+        "noise_delta_recall_at_5": 0.08333333333333337,
+        "mrr": 0.25,
+        "noisy_mrr": 0.4166666666666667,
+        "noise_delta_mrr": 0.16666666666666669,
+        "ndcg_at_5": 0.2718216255952429,
+        "noisy_ndcg_at_5": 0.39780880120575696,
+        "noise_delta_ndcg_at_5": 0.12598717561051404,
+        "faithfulness_proxy": 0.16666666666666666,
+        "abstention_correctness": 1,
+        "citation_validity": 1,
+        "latency_p50": 52.11868871700062,
+        "latency_p95": 84.66143491299954
+      },
+      "questions": [
+        {
+          "id": "faizan01",
+          "trace_id": "38c673f2d67c45319bb2b4c2e504b9da",
+          "answer": {
+            "request_id": "38c673f2d67c45319bb2b4c2e504b9da",
+            "answer": "Not available",
+            "citations": [],
+            "answered_from_context": false,
+            "confidence": "low",
+            "retrieved": [
+              {
+                "chunk_id": "fee-structure-page-html-0005",
+                "source": "fee-structure-page.html",
+                "section": "Miscellaneous Fees",
+                "page": 1,
+                "score": 0.6963
+              },
+              {
+                "chunk_id": "fee-structure-page-html-0003",
+                "source": "fee-structure-page.html",
+                "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+                "page": 1,
+                "score": 0.6934
+              },
+              {
+                "chunk_id": "fee-structure-page-html-0001",
+                "source": "fee-structure-page.html",
+                "section": "Admission Fee",
+                "page": 1,
+                "score": 0.6669
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0025",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "II - FINANCIAL RULES > Fee Structure and Mode of Payment",
+                "page": 18,
+                "score": 0.6462
+              },
+              {
+                "chunk_id": "grading-page-html-0009",
+                "source": "grading-page.html",
+                "section": "Repeating a Course",
+                "page": 1,
+                "score": 0.6433
+              },
+              {
+                "chunk_id": "fee-structure-page-html-0006",
+                "source": "fee-structure-page.html",
+                "section": "Fee Refund Policy",
+                "page": 1,
+                "score": 0.6387
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan02",
+          "trace_id": "c8981b9b929a4710abc36589aa6fcb14",
+          "answer": {
+            "request_id": "c8981b9b929a4710abc36589aa6fcb14",
+            "answer": "2.33",
+            "citations": [
+              {
+                "source": "grading-page.html",
+                "section": "Letter Code Interpretation",
+                "page": 1
+              }
+            ],
+            "answered_from_context": true,
+            "confidence": "high",
+            "retrieved": [
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0021",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "2. Grading and GPA Calculations > GPA Calculation",
+                "page": 12,
+                "score": 0.7051
+              },
+              {
+                "chunk_id": "grading-page-html-0004",
+                "source": "grading-page.html",
+                "section": "Letter Code Interpretation",
+                "page": 1,
+                "score": 0.7019
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0007",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "7. Grade Point Average > Cumulative Grade Point Average",
+                "page": 1,
+                "score": 0.7002
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0006",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "7. Grade Point Average > Cumulative Grade Point Average",
+                "page": 1,
+                "score": 0.695
+              },
+              {
+                "chunk_id": "grading-page-html-0006",
+                "source": "grading-page.html",
+                "section": "Letter Code Interpretation",
+                "page": 1,
+                "score": 0.6893
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0011",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "7. Grade Point Average > Cumulative Grade Point Average",
+                "page": 2,
+                "score": 0.6891
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan03",
+          "trace_id": "9fe8b538b4df462996242d27eec6be52",
+          "answer": {
+            "request_id": "9fe8b538b4df462996242d27eec6be52",
+            "answer": "The uses of Generative AI that are allowed for students are those that are outlined in the acceptable use policies, which emphasize the importance of ethical and lawful conduct in all interactions.",
+            "citations": [
+              {
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "3. Guidelines for Use",
+                "page": 50
+              },
+              {
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "3. Guidelines for Use",
+                "page": 42
+              },
+              {
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "4. Acceptable Uses of Generative AI Tools",
+                "page": 44
+              },
+              {
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "4. Acceptable Uses of Generative AI Tools",
+                "page": 52
+              }
+            ],
+            "answered_from_context": true,
+            "confidence": "high",
+            "retrieved": [
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0075",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "5. Unacceptable Uses of Generative AI Tools",
+                "page": 45,
+                "score": 0.8486
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0093",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "5. Unacceptable Uses of Generative AI Tools",
+                "page": 52,
+                "score": 0.8486
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0088",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "3. Guidelines for Use",
+                "page": 50,
+                "score": 0.8465
+              },
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0070",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "3. Guidelines for Use",
+                "page": 42,
+                "score": 0.8463
+              },
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0074",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "4. Acceptable Uses of Generative AI Tools",
+                "page": 44,
+                "score": 0.8458
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0092",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "4. Acceptable Uses of Generative AI Tools",
+                "page": 52,
+                "score": 0.8458
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan04",
+          "trace_id": "254b0e2a268f470da376d0be1732e298",
+          "answer": {
+            "request_id": "254b0e2a268f470da376d0be1732e298",
+            "answer": "The RECTOR",
+            "citations": [
+              {
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "7. Procedure for evaluating the application",
+                "page": 2
+              }
+            ],
+            "answered_from_context": true,
+            "confidence": "high",
+            "retrieved": [
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0007",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "7. Procedure for evaluating the application",
+                "page": 2,
+                "score": 0.7582
+              },
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0005",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "5. Evaluation criteria for a technical start-up",
+                "page": 2,
+                "score": 0.7543
+              },
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0008",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "9. Other terms and conditions",
+                "page": 2,
+                "score": 0.7421
+              },
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0002",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "2. Scope",
+                "page": 1,
+                "score": 0.7247
+              },
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0004",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "4. Eligibility criteria for a technical start-up",
+                "page": 1,
+                "score": 0.7163
+              },
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0009",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "9. Other terms and conditions",
+                "page": 3,
+                "score": 0.7097
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan05",
+          "trace_id": "9b4620306f2e486ea0d170febf1671f2",
+          "answer": {
+            "request_id": "9b4620306f2e486ea0d170febf1671f2",
+            "answer": "The documents do not cover the question.",
+            "citations": [],
+            "answered_from_context": false,
+            "confidence": "low",
+            "retrieved": [
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0283",
+                "source": "annual-report-2023-24.pdf",
+                "section": "23. Webinar on Introducing NoCode > CFD ISB KHI LHR PWR",
+                "page": 67,
+                "score": 0.6705
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0263",
+                "source": "annual-report-2023-24.pdf",
+                "section": "23. Webinar on Introducing NoCode > Accomplishments",
+                "page": 60,
+                "score": 0.6619
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0000",
+                "source": "annual-report-2023-24.pdf",
+                "section": "OF THE UNIVERSITY",
+                "page": 1,
+                "score": 0.6597
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0249",
+                "source": "annual-report-2023-24.pdf",
+                "section": "23. Webinar on Introducing NoCode > Medal & Scholarship Distribution Ceremony 2024",
+                "page": 56,
+                "score": 0.657
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0361",
+                "source": "annual-report-2023-24.pdf",
+                "section": "5. Job Fair 2024",
+                "page": 81,
+                "score": 0.6538
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0205",
+                "source": "annual-report-2023-24.pdf",
+                "section": "23. Webinar on Introducing NoCode > Annual Job Fair, 2024",
+                "page": 47,
+                "score": 0.6483
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan06",
+          "trace_id": "b5ca336145004f6eb382f3563a3d1e9b",
+          "answer": {
+            "request_id": "b5ca336145004f6eb382f3563a3d1e9b",
+            "answer": "Yes, the university can end the admission.",
+            "citations": [
+              {
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "3. Admission Policy > Closure of Admission",
+                "page": 17
+              }
+            ],
+            "answered_from_context": true,
+            "confidence": "high",
+            "retrieved": [
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0029",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "3. Admission Policy > Closure of Admission",
+                "page": 17,
+                "score": 0.7471
+              },
+              {
+                "chunk_id": "grading-page-html-0008",
+                "source": "grading-page.html",
+                "section": "Warning/Probation",
+                "page": 1,
+                "score": 0.7176
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0033",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "28. Readmission in a different > Admission Committee. The",
+                "page": 5,
+                "score": 0.7137
+              },
+              {
+                "chunk_id": "grading-page-html-0007",
+                "source": "grading-page.html",
+                "section": "Warning/Probation",
+                "page": 1,
+                "score": 0.7094
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0023",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "19. Rules for Summer Semester",
+                "page": 4,
+                "score": 0.7083
+              },
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0026",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "3. Admission Policy > Admission with Credit Transfer from another University",
+                "page": 15,
+                "score": 0.7076
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan07",
+          "trace_id": "de9290b0b075494ea67b114f32c9a6b9",
+          "answer": {
+            "request_id": "de9290b0b075494ea67b114f32c9a6b9",
+            "answer": "Yes, but the student must provide valid proof for the absence.",
+            "citations": [
+              {
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "11. Following actions are strictly prohibited during",
+                "page": 27
+              },
+              {
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "VI \u2013 SEMESTER RULES",
+                "page": 29
+              }
+            ],
+            "answered_from_context": true,
+            "confidence": "high",
+            "retrieved": [
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0053",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "VI \u2013 SEMESTER RULES",
+                "page": 29,
+                "score": 0.7371
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0052",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "11. Following actions are strictly prohibited during",
+                "page": 27,
+                "score": 0.7183
+              },
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0043",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "5. Academic Assessment > Late conduct of Examination/ Missed Examination",
+                "page": 25,
+                "score": 0.7001
+              },
+              {
+                "chunk_id": "grading-page-html-0010",
+                "source": "grading-page.html",
+                "section": "Incomplete Course",
+                "page": 1,
+                "score": 0.6876
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0055",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "VI \u2013 SEMESTER RULES",
+                "page": 29,
+                "score": 0.6872
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0017",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "13. Registration of Students under > Warning",
+                "page": 3,
+                "score": 0.682
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan08",
+          "trace_id": "da70971fad654196af86f8ca956ed6ad",
+          "answer": {
+            "request_id": "da70971fad654196af86f8ca956ed6ad",
+            "answer": "The university bus routes and monthly transport charge are not mentioned in the provided evidence.",
+            "citations": [],
+            "answered_from_context": false,
+            "confidence": "low",
+            "retrieved": [
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0349",
+                "source": "annual-report-2023-24.pdf",
+                "section": "6. Other Scholarships > Islamabad Campus",
+                "page": 78,
+                "score": 0.6817
+              },
+              {
+                "chunk_id": "annual-report-2019-20-pdf-0125",
+                "source": "annual-report-2019-20.pdf",
+                "section": "6. Other Scholarships > Islamabad Campus",
+                "page": 32,
+                "score": 0.6815
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0350",
+                "source": "annual-report-2023-24.pdf",
+                "section": "6. Other Scholarships > Karachi Campus",
+                "page": 78,
+                "score": 0.6521
+              },
+              {
+                "chunk_id": "annual-report-2019-20-pdf-0126",
+                "source": "annual-report-2019-20.pdf",
+                "section": "6. Other Scholarships > Karachi Campus",
+                "page": 32,
+                "score": 0.6509
+              },
+              {
+                "chunk_id": "fee-structure-page-html-0003",
+                "source": "fee-structure-page.html",
+                "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+                "page": 1,
+                "score": 0.6502
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0348",
+                "source": "annual-report-2023-24.pdf",
+                "section": "6. Other Scholarships > Chiniot-Faisalabad Campus",
+                "page": 78,
+                "score": 0.6455
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "paraphrase_cosine": 0.7745855605138614,
+        "unrelated_cosine": 0.5356782865388848,
+        "cosine_gap": 0.23890727397497658,
+        "embedding_seconds_per_text": 0.06611337780001729,
+        "embedding_max_difference": 0.0,
+        "recall_at_3": 0.3333333333333333,
+        "noisy_recall_at_3": 0.4166666666666667,
+        "noise_delta_recall_at_3": 0.08333333333333337,
+        "recall_at_5": 0.3333333333333333,
+        "noisy_recall_at_5": 0.4166666666666667,
+        "noise_delta_recall_at_5": 0.08333333333333337,
+        "mrr": 0.25,
+        "noisy_mrr": 0.4166666666666667,
+        "noise_delta_mrr": 0.16666666666666669,
+        "ndcg_at_5": 0.2718216255952429,
+        "noisy_ndcg_at_5": 0.39780880120575696,
+        "noise_delta_ndcg_at_5": 0.12598717561051404,
+        "faithfulness_proxy": 0.16666666666666666,
+        "abstention_correctness": 1,
+        "citation_validity": 1,
+        "latency_p50": 17.944029501999466,
+        "latency_p95": 44.31721228099923
+      },
+      "questions": [
+        {
+          "id": "faizan01",
+          "trace_id": "abc722f698594b7fa5f9cfe6c5a384ff",
+          "answer": {
+            "request_id": "abc722f698594b7fa5f9cfe6c5a384ff",
+            "answer": "",
+            "citations": [],
+            "answered_from_context": false,
+            "confidence": "low",
+            "retrieved": [
+              {
+                "chunk_id": "fee-structure-page-html-0005",
+                "source": "fee-structure-page.html",
+                "section": "Miscellaneous Fees",
+                "page": 1,
+                "score": 0.6963
+              },
+              {
+                "chunk_id": "fee-structure-page-html-0003",
+                "source": "fee-structure-page.html",
+                "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+                "page": 1,
+                "score": 0.6934
+              },
+              {
+                "chunk_id": "fee-structure-page-html-0001",
+                "source": "fee-structure-page.html",
+                "section": "Admission Fee",
+                "page": 1,
+                "score": 0.6669
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0025",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "II - FINANCIAL RULES > Fee Structure and Mode of Payment",
+                "page": 18,
+                "score": 0.6462
+              },
+              {
+                "chunk_id": "grading-page-html-0009",
+                "source": "grading-page.html",
+                "section": "Repeating a Course",
+                "page": 1,
+                "score": 0.6433
+              },
+              {
+                "chunk_id": "fee-structure-page-html-0006",
+                "source": "fee-structure-page.html",
+                "section": "Fee Refund Policy",
+                "page": 1,
+                "score": 0.6387
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan02",
+          "trace_id": "0a3d9531cfa34e959433ca4ad6f88049",
+          "answer": {
+            "request_id": "0a3d9531cfa34e959433ca4ad6f88049",
+            "answer": "2.33",
+            "citations": [
+              {
+                "source": "grading-page.html",
+                "section": "Letter Code Interpretation",
+                "page": 1
+              }
+            ],
+            "answered_from_context": true,
+            "confidence": "high",
+            "retrieved": [
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0021",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "2. Grading and GPA Calculations > GPA Calculation",
+                "page": 12,
+                "score": 0.7051
+              },
+              {
+                "chunk_id": "grading-page-html-0004",
+                "source": "grading-page.html",
+                "section": "Letter Code Interpretation",
+                "page": 1,
+                "score": 0.7019
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0007",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "7. Grade Point Average > Cumulative Grade Point Average",
+                "page": 1,
+                "score": 0.7002
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0006",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "7. Grade Point Average > Cumulative Grade Point Average",
+                "page": 1,
+                "score": 0.695
+              },
+              {
+                "chunk_id": "grading-page-html-0006",
+                "source": "grading-page.html",
+                "section": "Letter Code Interpretation",
+                "page": 1,
+                "score": 0.6893
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0011",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "7. Grade Point Average > Cumulative Grade Point Average",
+                "page": 2,
+                "score": 0.6891
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan03",
+          "trace_id": "8f70e7e02b3445a988e24ff21e66b6b0",
+          "answer": {
+            "request_id": "8f70e7e02b3445a988e24ff21e66b6b0",
+            "answer": "The uses of Generative AI that are allowed for students are those that are outlined in the acceptable use policies, which emphasize the importance of ethical and lawful conduct in all interactions.",
+            "citations": [
+              {
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "3. Guidelines for Use",
+                "page": 50
+              },
+              {
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "3. Guidelines for Use",
+                "page": 42
+              },
+              {
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "4. Acceptable Uses of Generative AI Tools",
+                "page": 44
+              },
+              {
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "4. Acceptable Uses of Generative AI Tools",
+                "page": 52
+              }
+            ],
+            "answered_from_context": true,
+            "confidence": "high",
+            "retrieved": [
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0075",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "5. Unacceptable Uses of Generative AI Tools",
+                "page": 45,
+                "score": 0.8486
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0093",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "5. Unacceptable Uses of Generative AI Tools",
+                "page": 52,
+                "score": 0.8486
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0088",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "3. Guidelines for Use",
+                "page": 50,
+                "score": 0.8465
+              },
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0070",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "3. Guidelines for Use",
+                "page": 42,
+                "score": 0.8463
+              },
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0074",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "4. Acceptable Uses of Generative AI Tools",
+                "page": 44,
+                "score": 0.8458
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0092",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "4. Acceptable Uses of Generative AI Tools",
+                "page": 52,
+                "score": 0.8458
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan04",
+          "trace_id": "a7190456ca5a41c2943080db0ee48928",
+          "answer": {
+            "request_id": "a7190456ca5a41c2943080db0ee48928",
+            "answer": "The RECTOR",
+            "citations": [
+              {
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "7. Procedure for evaluating the application",
+                "page": 2
+              }
+            ],
+            "answered_from_context": true,
+            "confidence": "high",
+            "retrieved": [
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0007",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "7. Procedure for evaluating the application",
+                "page": 2,
+                "score": 0.7582
+              },
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0005",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "5. Evaluation criteria for a technical start-up",
+                "page": 2,
+                "score": 0.7543
+              },
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0008",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "9. Other terms and conditions",
+                "page": 2,
+                "score": 0.7421
+              },
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0002",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "2. Scope",
+                "page": 1,
+                "score": 0.7247
+              },
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0004",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "4. Eligibility criteria for a technical start-up",
+                "page": 1,
+                "score": 0.7163
+              },
+              {
+                "chunk_id": "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0009",
+                "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+                "section": "9. Other terms and conditions",
+                "page": 3,
+                "score": 0.7097
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan05",
+          "trace_id": "b89a29eb181445e3b5ae78f1ea7945cb",
+          "answer": {
+            "request_id": "b89a29eb181445e3b5ae78f1ea7945cb",
+            "answer": "The documents do not cover the question.",
+            "citations": [],
+            "answered_from_context": false,
+            "confidence": "low",
+            "retrieved": [
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0283",
+                "source": "annual-report-2023-24.pdf",
+                "section": "23. Webinar on Introducing NoCode > CFD ISB KHI LHR PWR",
+                "page": 67,
+                "score": 0.6705
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0263",
+                "source": "annual-report-2023-24.pdf",
+                "section": "23. Webinar on Introducing NoCode > Accomplishments",
+                "page": 60,
+                "score": 0.6619
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0000",
+                "source": "annual-report-2023-24.pdf",
+                "section": "OF THE UNIVERSITY",
+                "page": 1,
+                "score": 0.6597
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0249",
+                "source": "annual-report-2023-24.pdf",
+                "section": "23. Webinar on Introducing NoCode > Medal & Scholarship Distribution Ceremony 2024",
+                "page": 56,
+                "score": 0.657
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0361",
+                "source": "annual-report-2023-24.pdf",
+                "section": "5. Job Fair 2024",
+                "page": 81,
+                "score": 0.6538
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0205",
+                "source": "annual-report-2023-24.pdf",
+                "section": "23. Webinar on Introducing NoCode > Annual Job Fair, 2024",
+                "page": 47,
+                "score": 0.6483
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan06",
+          "trace_id": "e0ff6d86244c40c28b6414256d81833c",
+          "answer": {
+            "request_id": "e0ff6d86244c40c28b6414256d81833c",
+            "answer": "Yes, the university can end the admission if the student fails to restore suspended registration.",
+            "citations": [
+              {
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "3. Admission Policy > Closure of Admission",
+                "page": 17
+              }
+            ],
+            "answered_from_context": true,
+            "confidence": "high",
+            "retrieved": [
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0029",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "3. Admission Policy > Closure of Admission",
+                "page": 17,
+                "score": 0.7471
+              },
+              {
+                "chunk_id": "grading-page-html-0008",
+                "source": "grading-page.html",
+                "section": "Warning/Probation",
+                "page": 1,
+                "score": 0.7176
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0033",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "28. Readmission in a different > Admission Committee. The",
+                "page": 5,
+                "score": 0.7137
+              },
+              {
+                "chunk_id": "grading-page-html-0007",
+                "source": "grading-page.html",
+                "section": "Warning/Probation",
+                "page": 1,
+                "score": 0.7094
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0023",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "19. Rules for Summer Semester",
+                "page": 4,
+                "score": 0.7083
+              },
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0026",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "3. Admission Policy > Admission with Credit Transfer from another University",
+                "page": 15,
+                "score": 0.7076
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan07",
+          "trace_id": "a508604477094eaeb969f79482057027",
+          "answer": {
+            "request_id": "a508604477094eaeb969f79482057027",
+            "answer": "Yes, but the student must provide valid proof for the absence.",
+            "citations": [
+              {
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "11. Following actions are strictly prohibited during",
+                "page": 27
+              },
+              {
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "VI \u2013 SEMESTER RULES",
+                "page": 29
+              }
+            ],
+            "answered_from_context": true,
+            "confidence": "high",
+            "retrieved": [
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0053",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "VI \u2013 SEMESTER RULES",
+                "page": 29,
+                "score": 0.7371
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0052",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "11. Following actions are strictly prohibited during",
+                "page": 27,
+                "score": 0.7183
+              },
+              {
+                "chunk_id": "academic-rules-handbook-jun-2026-pdf-0043",
+                "source": "academic-rules-handbook-jun-2026.pdf",
+                "section": "5. Academic Assessment > Late conduct of Examination/ Missed Examination",
+                "page": 25,
+                "score": 0.7001
+              },
+              {
+                "chunk_id": "grading-page-html-0010",
+                "source": "grading-page.html",
+                "section": "Incomplete Course",
+                "page": 1,
+                "score": 0.6876
+              },
+              {
+                "chunk_id": "student-handbook-jun-2026-pdf-0055",
+                "source": "student-handbook-jun-2026.pdf",
+                "section": "VI \u2013 SEMESTER RULES",
+                "page": 29,
+                "score": 0.6872
+              },
+              {
+                "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0017",
+                "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+                "section": "13. Registration of Students under > Warning",
+                "page": 3,
+                "score": 0.682
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        },
+        {
+          "id": "faizan08",
+          "trace_id": "4801fa1781e643d4801b27612abc2d81",
+          "answer": {
+            "request_id": "4801fa1781e643d4801b27612abc2d81",
+            "answer": "The university bus routes and monthly transport charge are not specified in the provided evidence.",
+            "citations": [],
+            "answered_from_context": false,
+            "confidence": "low",
+            "retrieved": [
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0349",
+                "source": "annual-report-2023-24.pdf",
+                "section": "6. Other Scholarships > Islamabad Campus",
+                "page": 78,
+                "score": 0.6817
+              },
+              {
+                "chunk_id": "annual-report-2019-20-pdf-0125",
+                "source": "annual-report-2019-20.pdf",
+                "section": "6. Other Scholarships > Islamabad Campus",
+                "page": 32,
+                "score": 0.6815
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0350",
+                "source": "annual-report-2023-24.pdf",
+                "section": "6. Other Scholarships > Karachi Campus",
+                "page": 78,
+                "score": 0.6521
+              },
+              {
+                "chunk_id": "annual-report-2019-20-pdf-0126",
+                "source": "annual-report-2019-20.pdf",
+                "section": "6. Other Scholarships > Karachi Campus",
+                "page": 32,
+                "score": 0.6509
+              },
+              {
+                "chunk_id": "fee-structure-page-html-0003",
+                "source": "fee-structure-page.html",
+                "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+                "page": 1,
+                "score": 0.6502
+              },
+              {
+                "chunk_id": "annual-report-2023-24-pdf-0348",
+                "source": "annual-report-2023-24.pdf",
+                "section": "6. Other Scholarships > Chiniot-Faisalabad Campus",
+                "page": 78,
+                "score": 0.6455
+              }
+            ],
+            "provider": "ollama",
+            "cached": false
+          }
+        }
+      ]
+    }
+  ],
+  "delta": {
+    "paraphrase_cosine": 0.0,
+    "unrelated_cosine": 0.0,
+    "cosine_gap": 0.0,
+    "embedding_seconds_per_text": 0.008539626644455393,
+    "embedding_max_difference": 0.0,
+    "recall_at_3": 0.0,
+    "noisy_recall_at_3": 0.0,
+    "noise_delta_recall_at_3": 0.0,
+    "recall_at_5": 0.0,
+    "noisy_recall_at_5": 0.0,
+    "noise_delta_recall_at_5": 0.0,
+    "mrr": 0.0,
+    "noisy_mrr": 0.0,
+    "noise_delta_mrr": 0.0,
+    "ndcg_at_5": 0.0,
+    "noisy_ndcg_at_5": 0.0,
+    "noise_delta_ndcg_at_5": 0.0,
+    "faithfulness_proxy": 0.0,
+    "abstention_correctness": 0,
+    "citation_validity": 0,
+    "latency_p50": -34.17465921500116,
+    "latency_p95": -40.34422263200031
+  },
+  "gate_checked": false,
+  "gate_failures": [],
+  "first_run_delta_from_baseline": {},
+  "configuration": {
+    "model": "nomic-embed-text",
+    "seed": 42,
+    "name": "human-questions",
+    "golden": "golden-human.jsonl",
+    "api": "http://api-candidate:8000"
+  }
+}

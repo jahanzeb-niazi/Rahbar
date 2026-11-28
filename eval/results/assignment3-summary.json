@@ -5,7 +5,7 @@
     "cluster": "Minikube v1.37.0 on Docker Desktop, Kubernetes v1.36.1 client",
     "llm": "llama3.2:3b via Ollama 0.40.18",
     "embedding_model": "nomic-embed-text",
-    "provenance": "Values transcribed from the captured Kubernetes Job logs and outputs; raw timestamped Job result JSON remained on the cluster PVC."
+    "provenance": "Values transcribed from captured Kubernetes Job logs, outputs and the copied human-only Job JSON; other raw timestamped Job JSON remains on the cluster PVC."
   },
   "baseline": {
     "paraphrase_cosine": 0.7746,
@@ -197,8 +197,30 @@
   "golden_set": {
     "total_questions": 33,
     "human_authored_questions": 8,
-    "human_rows_evaluated": false,
-    "note": "The eight user-authored rows are source-verified but the human-only evaluation is pending. Official sources have been indexed in the isolated candidate collection."
+    "human_rows_evaluated": true,
+    "note": "The eight user-authored rows were evaluated once against the isolated official-source candidate collection; measured results are reported separately from the synthetic gate runs."
+  },
+  "human_question_evaluation": {
+    "job": "human-questions",
+    "status": "Complete",
+    "rows": 8,
+    "repeat_count": 1,
+    "gate_checked": false,
+    "recall_at_3": 0.3333,
+    "noisy_recall_at_3": 0.4167,
+    "recall_at_5": 0.3333,
+    "noisy_recall_at_5": 0.4167,
+    "mrr": 0.25,
+    "noisy_mrr": 0.4167,
+    "ndcg_at_5": 0.2718,
+    "noisy_ndcg_at_5": 0.3978,
+    "faithfulness_proxy": 0.1667,
+    "abstention_correctness": 1.0,
+    "citation_validity": 1.0,
+    "latency_p50_seconds": 52.1187,
+    "latency_p95_seconds": 84.6614,
+    "source": "Copied Kubernetes Job JSON /lake/results/20261128T125131.171388Z-human-questions.json",
+    "interpretation": "Weak answerable-question retrieval and support; both expected abstentions were correct. One run only; no release gate was checked."
   },
   "official_corpus_candidate_index": {
     "job": "human-corpus-index",
@@ -335,7 +357,7 @@
     "Full namespace inventory is shown in Appendix F4; the HPA row is near the screenshot's bottom edge, and its full output was also supplied as terminal text.",
     "No post-rollback trace screenshot; trace JSONL is retained, and rollback status is shown separately.",
     "Appendix F2 records a cluster snapshot; Appendix F5 records the evaluation Job at 7m/16Mi and later 1m/16Mi. These are samples, not a measured peak.",
-    "Eight user-authored questions and source-verified answers are in eval/golden.jsonl and eval/golden-human.jsonl. Their official sources are indexed in the candidate collection (9 documents, 877 chunks), but the human-only evaluation is still pending. Q1 is scored as unanswerable because the fee page does not state a duplicate-degree fee.",
+    "The eight-row human-only run completed against the official-source candidate. It scored recall@5 0.3333 and faithfulness proxy 0.1667; both expected abstentions were correct. This single run was not gated and exposes substantial answer-quality limitations.",
     "Human review of eight synthetic golden questions is still not recorded in the checklist.",
     "Coverage improved but remained below the configured 85 percent target."
   ]

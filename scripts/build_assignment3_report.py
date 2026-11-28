@@ -205,7 +205,7 @@ def build_summary():
             "cluster": "Minikube v1.37.0 on Docker Desktop, Kubernetes v1.36.1 client",
             "llm": "llama3.2:3b via Ollama 0.40.18",
             "embedding_model": "nomic-embed-text",
-            "provenance": "Values transcribed from the captured Kubernetes Job logs and outputs; raw timestamped Job result JSON remained on the cluster PVC.",
+            "provenance": "Values transcribed from captured Kubernetes Job logs, outputs and the copied human-only Job JSON; other raw timestamped Job JSON remains on the cluster PVC.",
         },
         "baseline": {
             "paraphrase_cosine": 0.7746, "unrelated_cosine": 0.5357, "cosine_gap": 0.2389,
@@ -244,8 +244,21 @@ def build_summary():
         "coverage": {"before_percent": 47.5, "after_percent": 62.5, "threshold_percent": 85.0,
                      "live_queries": 40, "new_questions_added": 6},
         "golden_set": {"total_questions": 33, "human_authored_questions": 8,
-                       "human_rows_evaluated": False,
-                       "note": "The eight user-authored rows are source-verified but the human-only evaluation is pending. Official sources have been indexed in the isolated candidate collection."},
+                       "human_rows_evaluated": True,
+                       "note": "The eight user-authored rows were evaluated once against the isolated official-source candidate collection; measured results are reported separately from the synthetic gate runs."},
+        "human_question_evaluation": {
+            "job": "human-questions", "status": "Complete", "rows": 8,
+            "repeat_count": 1, "gate_checked": False,
+            "recall_at_3": 0.3333, "noisy_recall_at_3": 0.4167,
+            "recall_at_5": 0.3333, "noisy_recall_at_5": 0.4167,
+            "mrr": 0.2500, "noisy_mrr": 0.4167,
+            "ndcg_at_5": 0.2718, "noisy_ndcg_at_5": 0.3978,
+            "faithfulness_proxy": 0.1667, "abstention_correctness": 1.0,
+            "citation_validity": 1.0, "latency_p50_seconds": 52.1187,
+            "latency_p95_seconds": 84.6614,
+            "source": "Copied Kubernetes Job JSON /lake/results/20261128T125131.171388Z-human-questions.json",
+            "interpretation": "Weak answerable-question retrieval and support; both expected abstentions were correct. One run only; no release gate was checked.",
+        },
         "official_corpus_candidate_index": {
             "job": "human-corpus-index", "status": "Complete", "documents": 9,
             "manifest_hashes_verified": 9, "chunks_embedded": 877,
@@ -310,7 +323,7 @@ def build_summary():
             "Full namespace inventory is shown in Appendix F4; the HPA row is near the screenshot's bottom edge, and its full output was also supplied as terminal text.",
             "No post-rollback trace screenshot; trace JSONL is retained, and rollback status is shown separately.",
             "Appendix F2 records a cluster snapshot; Appendix F5 records the evaluation Job at 7m/16Mi and later 1m/16Mi. These are samples, not a measured peak.",
-            "Eight user-authored questions and source-verified answers are in eval/golden.jsonl and eval/golden-human.jsonl. Their official sources are indexed in the candidate collection (9 documents, 877 chunks), but the human-only evaluation is still pending. Q1 is scored as unanswerable because the fee page does not state a duplicate-degree fee.",
+            "The eight-row human-only run completed against the official-source candidate. It scored recall@5 0.3333 and faithfulness proxy 0.1667; both expected abstentions were correct. This single run was not gated and exposes substantial answer-quality limitations.",
             "Human review of eight synthetic golden questions is still not recorded in the checklist.",
             "Coverage improved but remained below the configured 85 percent target.",
         ],
@@ -338,8 +351,8 @@ def build():
               ], [33 * mm, 28 * mm, 113 * mm]),
               Spacer(1, 4 * mm),
               p("Executive summary", "h2"),
-              p("This work adds a Kubernetes RAGOps loop to the existing RAHBAR system: ingestion verification, incremental index updates, offline evaluation, a gated top-k candidate, per-query trace records, and live query coverage checks. The local Minikube demo ran with Ollama using llama3.2:3b for generation and nomic-embed-text for embeddings. The top-k=6 candidate passed the configured quality gate on the baseline snapshot; the top-k=1 negative control failed recall@5. After Batch B changed the active policy, the old golden labels caused retrieval scores to fall; an updated golden set restored the measured retrieval scores. Coverage improved from 47.5% to 62.5%, but did not reach the 85% target. Eight user-authored questions and source-checked answers are in the 33-row golden set and separate eight-row human suite. The nine official corpus sources are now indexed as 877 chunks in the isolated candidate; evaluation of the human suite remains pending."),
-              note("Interpret results with the stated evidence limits: run values below are transcribed from Kubernetes Job logs and screenshots. The raw timestamped Job JSON files were not copied from the PVC. No numbers are invented to fill missing measurements.", AMBER),
+              p("This work adds a Kubernetes RAGOps loop to the existing RAHBAR system: ingestion verification, incremental index updates, offline evaluation, a gated top-k candidate, per-query trace records, and live query coverage checks. The local Minikube demo ran with Ollama using llama3.2:3b for generation and nomic-embed-text for embeddings. The top-k=6 candidate passed the configured quality gate on the baseline snapshot; the top-k=1 negative control failed recall@5. After Batch B changed the active policy, the old golden labels caused retrieval scores to fall; an updated golden set restored the measured retrieval scores. Coverage improved from 47.5% to 62.5%, below the 85% target. The separate eight-question human suite ran against nine official corpus sources (877 indexed chunks), but scored recall@5 0.3333 and faithfulness proxy 0.1667. This one-run result was not gate-checked and shows the need for retrieval and answer improvements."),
+              note("Interpret results with the stated evidence limits: results are transcribed from Kubernetes Job logs, screenshots and the copied human-only Job JSON. Other timestamped Job JSON files remain on the PVC. No numbers are invented to fill missing measurements.", AMBER),
               p("Implementation snapshot", "h2"),
               p("Repository: https://github.com/jahanzeb-niazi/Rahbar (Assignment 03 branch). The serving namespace is rahbar. At capture, the live API Deployment was 3/3 ready; api-candidate was 1/1 ready; Chroma, Redis and UI were Running. See Appendix F1."),
               p("Report date: 28 November 2026. Main report: 8 pages; evidence appendix follows.", "small"),
@@ -385,7 +398,7 @@ def build():
 
     # Page 4: B.
     story += [p("3. Offline evaluation (Part B)", "h1"),
-              p("The suite records module, retrieval and answer-level measurements twice with seed 42. The captured scores below used the original 25-question evaluation set and do not include the eight human-authored rows appended to eval/golden.jsonl (33 total now). Their answers and sources were checked against official documents and are listed in Appendix H. The nine official corpus sources have since been indexed as 877 chunks into the isolated candidate collection; a human-only evaluation file, eval/golden-human.jsonl, is prepared but has not yet been run. The Q&A appendix is therefore a verified answer key, not a claim of measured app accuracy. Human review of eight synthetic questions also remains to be recorded."),
+              p("The synthetic suite records module, retrieval and answer-level measurements twice with seed 42. The captured scores below use the original synthetic evaluation rows; the eight Faizan-authored questions are evaluated separately against the nine official source documents indexed as 877 chunks in the isolated candidate collection. Their checked reference answers are in Appendix H. One human-only run scored recall@5 0.3333 (0.4167 after typo noise), faithfulness proxy 0.1667, abstention correctness 1.0000, citation validity 1.0000, p50 52.12 s and p95 84.66 s. This was not a gated release run."),
               table([
                   ["Level / metric", "Run 1", "Run 2", "Reading"],
                   ["Embedding paraphrase cosine", "0.7746", "0.7746", "Mean positive-pair similarity."],
@@ -404,6 +417,7 @@ def build():
               Spacer(1, 3 * mm),
               note("Noise was injected by typo perturbation. The noise changed MRR and nDCG only slightly, and did not change recall@3 or recall@5. The suite reports identical paired metric values across its two repetitions except for the measured embedding-time difference."),
               p("The faithfulness proxy is not a human judge. It depends on an expected phrase and citation match; paraphrases can be penalized and unsupported claims may escape the proxy. The result should be read as a test signal, not a human-validated faithfulness rate.", "small"),
+              note("Human-only result (one run, 8 questions): recall@5=0.3333; noisy recall@5=0.4167; faithfulness proxy=0.1667; both expected abstentions correct. Inspection found vague or incomplete answers and missed evidence for several answerable questions. It is reported as a limitation, not a passing accuracy claim. See Appendix H.", AMBER),
               PageBreak()]
 
     # Page 5: C.
@@ -490,7 +504,7 @@ def build():
               p("(e) The hardest paper idea was coupling a changing data lake with a stable test set. We used separate candidate collections and updated labels to expose drift. (f) Kubernetes responsibilities: Job writes vectors, CronJob schedules ingestion, PVC stores data/results/traces, ConfigMap carries thresholds, Deployments serve API/UI, Service routes traffic, StatefulSet preserves Chroma identity and storage, and rollout status/undo controls release."),
               p("Contribution and AI statement", "h2"),
               p("Faizan Ahmed executed the local Kubernetes experiments, captured the submitted evidence and maintained the Assignment 03 branch fixes. Jahanzeb Arfan's Assignment 02 RAHBAR system is the starting point; specific Assignment 03 task allocation was not independently provided. The five local Assignment 03 commits currently visible in the branch are attributed to Faizan Ahmed. AI assistance was used for code and report drafting; the group must review the implementation, metrics and explanations and be prepared to explain them at the demo.", "small"),
-              p("Conclusion: top-k=6 passed its baseline gate and the failed live configuration was rolled back. Batch verification, tracing and drift experiments ran on Kubernetes. Eight human-authored questions with source-verified answers are included; their nine official sources are indexed into the candidate collection, but the human-only evaluation remains to run. Q1 correctly requires abstention because the fee is absent from the source. Eight synthetic questions still need a documented human review. Other evidence gaps are a screenshot of the unchanged run, a post-rollback trace screenshot, and per-Job peak resource readings. Coverage is still below 85%.", "small"),
+              p("Conclusion: top-k=6 passed its baseline gate and the failed live configuration was rolled back. Batch verification, tracing and drift experiments ran on Kubernetes. The eight-question human-only run completed but scored poorly (recall@5 0.3333; faithfulness proxy 0.1667); inspection showed missed evidence and incomplete answers. Both expected abstentions were correct. Eight synthetic questions still need documented human review. Evidence gaps include a screenshot of the unchanged run, a post-rollback trace screenshot, and per-Job peak resource readings. Coverage remains below 85%.", "small"),
               p("References: Assignment 03 handout, CS4032 Fall 2026. Xiwei Xu et al., RAGOps: Operating and Managing Retrieval-Augmented Generation Pipelines, arXiv:2506.03401 (2025), https://arxiv.org/abs/2506.03401.", "tiny"),
               PageBreak()]
 
@@ -522,7 +536,25 @@ def build():
 
     # Human-supplied questions and source-verified expected answers.
     story += [p("Appendix H. Human-authored questions and checked answers", "h1"),
-              p("Question wording was supplied by Faizan Ahmed. Answer keys were checked against the listed official corpus sources. These are not reported as live model results: the current fixture Jobs do not index most of these source files.", "body")]
+              p("Question wording was supplied by Faizan Ahmed. Reference answers were checked against official corpus sources. The human-only Job ran once against the official-source candidate collection; measured model answers were often incomplete and are not represented by the reference answers below.", "body"),
+              table([["Human-only run metric", "Measured value"],
+                     ["Questions / runs", "8 / 1"],
+                     ["Recall@5 / noisy recall@5", "0.3333 / 0.4167"],
+                     ["Faithfulness proxy", "0.1667"],
+                     ["Abstention correctness / citation validity", "1.0000 / 1.0000"],
+                     ["Latency p50 / p95", "52.12 s / 84.66 s"],
+                     ["Release gate", "Not checked"]], [91 * mm, 83 * mm]),
+              note("Observed question-level issues: Q3's answer was generic; Q4 answered “The RECTOR” although the reference distinguishes ORIC's review/recommendation from the Rector's final approval; Q5 abstained without retrieving the graduation summaries; Q6 omitted the three-semester condition; Q7 did not cite the attendance rule. Q1 and Q8 abstained as expected; Q2 answered 2.33. Citation validity checks citation membership among retrieved results, not factual correctness.", AMBER),
+              table([["ID", "Observed model result"],
+                     ["faizan01", "Abstained; expected."],
+                     ["faizan02", "Answered 2.33; expected section cited."],
+                     ["faizan03", "Generic answer; did not identify permitted uses."],
+                     ["faizan04", "Answered “The RECTOR”; reference says ORIC evaluates/recommends, Rector approves."],
+                     ["faizan05", "Abstained; graduation-summary evidence not retrieved."],
+                     ["faizan06", "Said admission can end; omitted three-consecutive-semester condition."],
+                     ["faizan07", "Answered yes with proof; cited unrelated sections, not attendance rule."],
+                     ["faizan08", "Abstained; expected."]], [26 * mm, 148 * mm]),
+              PageBreak()]
     human_qa = [
         ("1. Duplicate-degree fee (unanswerable in supplied source)", "What is the fee for issuing a duplicate degree?", "The published fee page does not state a duplicate-degree issuance fee. Abstain; do not substitute the separate PKR 2,000 degree-correction fee.", "Fee Structure page, Miscellaneous Fees, p. 1."),
         ("2. C+ grade points", "How many grade points is a C+ worth in BS programs?", "C+ is worth 2.33 grade points in BBA and BS programs.", "Grading page, Letter grades for BBA & BS programs, p. 1."),
