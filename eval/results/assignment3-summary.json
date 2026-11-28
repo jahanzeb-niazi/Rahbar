@@ -1,0 +1,423 @@
+{
+  "metadata": {
+    "project": "RAHBAR Assignment 03 RAGOps",
+    "date": "2026-11-28",
+    "cluster": "Minikube v1.37.0 on Docker Desktop, Kubernetes v1.36.1 client",
+    "llm": "llama3.2:3b via Ollama 0.40.18",
+    "embedding_model": "nomic-embed-text",
+    "provenance": "Values transcribed from captured Kubernetes Job logs, outputs and the copied human-only Job JSON; other raw timestamped Job JSON remains on the cluster PVC."
+  },
+  "baseline": {
+    "paraphrase_cosine": 0.7746,
+    "unrelated_cosine": 0.5357,
+    "cosine_gap": 0.2389,
+    "embedding_seconds_per_text": [
+      0.0458,
+      0.069
+    ],
+    "embedding_max_difference": 0.0,
+    "recall_at_3": [
+      0.95,
+      0.95
+    ],
+    "recall_at_5": [
+      1.0,
+      1.0
+    ],
+    "mrr": [
+      0.9625,
+      0.9625
+    ],
+    "noisy_mrr": [
+      0.96,
+      0.96
+    ],
+    "ndcg_at_5": [
+      0.9715,
+      0.9715
+    ],
+    "noisy_ndcg_at_5": [
+      0.9693,
+      0.9693
+    ],
+    "faithfulness_proxy": [
+      0.65,
+      0.65
+    ],
+    "abstention_correctness": [
+      1.0,
+      1.0
+    ],
+    "citation_validity": [
+      1.0,
+      1.0
+    ],
+    "latency_p50_seconds": [
+      15.5027,
+      13.2613
+    ],
+    "latency_p95_seconds": [
+      38.1216,
+      34.601
+    ]
+  },
+  "candidate_top_k_6": {
+    "recall_at_3": [
+      0.95,
+      0.95
+    ],
+    "recall_at_5": [
+      1.0,
+      1.0
+    ],
+    "mrr": [
+      0.9625,
+      0.9625
+    ],
+    "ndcg_at_5": [
+      0.9715,
+      0.9715
+    ],
+    "faithfulness_proxy": [
+      0.65,
+      0.65
+    ],
+    "abstention_correctness": [
+      1.0,
+      1.0
+    ],
+    "citation_validity": [
+      1.0,
+      1.0
+    ],
+    "latency_p50_seconds": [
+      11.5763,
+      12.7173
+    ],
+    "latency_p95_seconds": [
+      30.8577,
+      31.2957
+    ],
+    "gate": "pass"
+  },
+  "negative_control_top_k_1": {
+    "recall_at_3": [
+      0.9,
+      0.9
+    ],
+    "recall_at_5": [
+      0.9,
+      0.9
+    ],
+    "faithfulness_proxy": [
+      0.7,
+      0.7
+    ],
+    "abstention_correctness": [
+      1.0,
+      1.0
+    ],
+    "citation_validity": [
+      1.0,
+      1.0
+    ],
+    "latency_p95_seconds": [
+      15.5386,
+      15.7648
+    ],
+    "gate": "fail: recall_at_5 drop 0.10 exceeded 0.02"
+  },
+  "drift_same_golden": {
+    "recall_at_3": [
+      0.4,
+      0.4
+    ],
+    "recall_at_5": [
+      0.4,
+      0.4
+    ],
+    "mrr": [
+      0.4,
+      0.4
+    ],
+    "ndcg_at_5": [
+      0.4,
+      0.4
+    ],
+    "faithfulness_proxy": [
+      0.35,
+      0.35
+    ],
+    "abstention_correctness": [
+      1.0,
+      1.0
+    ],
+    "citation_validity": [
+      1.0,
+      1.0
+    ]
+  },
+  "drift_updated_golden": {
+    "recall_at_3": [
+      0.9524,
+      0.9524
+    ],
+    "recall_at_5": [
+      1.0,
+      1.0
+    ],
+    "mrr": [
+      0.9643,
+      0.9643
+    ],
+    "ndcg_at_5": [
+      0.9729,
+      0.9729
+    ],
+    "faithfulness_proxy": [
+      0.6667,
+      0.6667
+    ],
+    "abstention_correctness": [
+      1.0,
+      1.0
+    ],
+    "citation_validity": [
+      1.0,
+      1.0
+    ]
+  },
+  "coverage": {
+    "before_percent": 47.5,
+    "intermediate_percent": 62.5,
+    "after_percent": 100.0,
+    "threshold_percent": 85.0,
+    "live_queries": 40,
+    "coverage_probe_questions_added": 18,
+    "final_job": "coverage-expanded-85",
+    "final_result": "/lake/results/20261128T143231.656748Z-coverage.json",
+    "interpretation": "The final 18 coverage probes were added from the previously uncovered workload themes and evaluated on the same 40-query live workload; this is targeted expansion, not an independent blind test."
+  },
+  "one_document_replacement": {
+    "status": "Complete",
+    "collection": "rahbar-replacement-demo",
+    "initial_version": "2026",
+    "replacement_version": "2027",
+    "initial_chunks_embedded": 1,
+    "replacement_chunks_embedded": 1,
+    "old_disposition": "archive",
+    "new_disposition": "index",
+    "active_document_chunks": 1,
+    "source": "User-provided screenshot Screenshot 2026-11-28 195439.png; Jobs replacement-demo-initial and replacement-demo-updated",
+    "interpretation": "Synthetic single-document replacement in an isolated collection; verified that the old version is archived and the new version indexed without changing the live collection."
+  },
+  "golden_set": {
+    "total_questions": 33,
+    "human_authored_questions": 8,
+    "human_rows_evaluated": true,
+    "note": "The eight user-authored rows were evaluated once against the isolated official-source candidate collection; measured results are reported separately from the synthetic gate runs."
+  },
+  "synthetic_question_review": {
+    "status": "Complete",
+    "date": "2026-11-28",
+    "rows_reviewed": 8,
+    "reviewers": {
+      "FA": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a6"
+      ],
+      "JA": [
+        "a8",
+        "a10",
+        "a13"
+      ]
+    },
+    "source": "Group-provided completed review checklist"
+  },
+  "human_question_evaluation": {
+    "job": "human-questions",
+    "status": "Complete",
+    "rows": 8,
+    "repeat_count": 1,
+    "gate_checked": false,
+    "recall_at_3": 0.3333,
+    "noisy_recall_at_3": 0.4167,
+    "recall_at_5": 0.3333,
+    "noisy_recall_at_5": 0.4167,
+    "mrr": 0.25,
+    "noisy_mrr": 0.4167,
+    "ndcg_at_5": 0.2718,
+    "noisy_ndcg_at_5": 0.3978,
+    "faithfulness_proxy": 0.1667,
+    "abstention_correctness": 1.0,
+    "citation_validity": 1.0,
+    "latency_p50_seconds": 52.1187,
+    "latency_p95_seconds": 84.6614,
+    "source": "Copied Kubernetes Job JSON /lake/results/20261128T125131.171388Z-human-questions.json",
+    "interpretation": "Weak answerable-question retrieval and support; both expected abstentions were correct. One run only; no release gate was checked."
+  },
+  "human_question_topk10_experiment": {
+    "job": "human-questions-topk10",
+    "status": "Complete",
+    "rows": 8,
+    "recall_at_5": 0.3333,
+    "noisy_recall_at_5": 0.4167,
+    "faithfulness_proxy": 0.1667,
+    "abstention_correctness": 1.0,
+    "citation_validity": 1.0,
+    "latency_p50_seconds": [
+      93.0229,
+      20.9252
+    ],
+    "latency_p95_seconds": [
+      168.2181,
+      95.6022
+    ],
+    "source": "User-provided kubectl logs job/human-questions-topk10; /lake/results/20261128T141952.256629Z-human-questions-topk10.json",
+    "interpretation": "Increasing candidate TOP_K from 6 to 10 did not improve human-suite retrieval or faithfulness and increased latency; TOP_K was restored to 6."
+  },
+  "official_corpus_candidate_index": {
+    "job": "human-corpus-index",
+    "status": "Complete",
+    "documents": 9,
+    "manifest_hashes_verified": 9,
+    "chunks_embedded": 877,
+    "duration_seconds": 653.5,
+    "collection": "rahbar-candidate",
+    "source": "User-provided kubectl logs job/human-corpus-index output"
+  },
+  "namespace_inventory": {
+    "source": "User-provided kubectl -n rahbar get deployments,pods,services,jobs,cronjobs,pvc,configmaps,hpa output",
+    "deployments_ready": {
+      "api": "3/3",
+      "api-candidate": "1/1",
+      "redis": "1/1",
+      "ui": "1/1"
+    },
+    "pods": {
+      "total": 18,
+      "running_ready": 7,
+      "completed": 7,
+      "error": 4
+    },
+    "services": 5,
+    "bound_pvcs": 3,
+    "configmaps": 4,
+    "cronjobs": {
+      "ragops-ingest": "active",
+      "reindex": "suspended"
+    },
+    "hpa_api": {
+      "current_cpu": "4%",
+      "target_cpu": "70%",
+      "min_replicas": 3,
+      "max_replicas": 8,
+      "replicas": 3
+    },
+    "screenshot_received": true
+  },
+  "resource_snapshot": {
+    "source": "kubectl top pods -n rahbar --containers; kubectl top nodes",
+    "pod_samples": {
+      "api": [
+        "3m/76Mi",
+        "4m/81Mi",
+        "4m/80Mi"
+      ],
+      "api-candidate": "4m/72Mi",
+      "chroma": "2m/76Mi",
+      "redis": "12m/6Mi",
+      "ui": "1m/2Mi"
+    },
+    "node": {
+      "cpu": "315m",
+      "cpu_percent": 2,
+      "memory": "1942Mi",
+      "memory_percent": 25
+    },
+    "kind": "point-in-time; not a Job peak"
+  },
+  "resource_eval_job_snapshot": {
+    "job": "resource-eval",
+    "pod": "resource-eval-fmxr7",
+    "container": "eval",
+    "samples": [
+      "7m CPU / 16Mi memory",
+      "1m CPU / 16Mi memory"
+    ],
+    "source": "kubectl top pod during the running Job; Screenshot 2026-11-28 152440.png",
+    "kind": "repeated point-in-time samples; not a peak"
+  },
+  "resource_eval_job_results": {
+    "status": "Complete",
+    "duration_minutes": 18,
+    "golden": "golden-batch-b.jsonl",
+    "endpoint": "api-candidate:8000",
+    "recall_at_3": [
+      0.9524,
+      0.9524
+    ],
+    "recall_at_5": [
+      1.0,
+      1.0
+    ],
+    "mrr": [
+      0.9643,
+      0.9643
+    ],
+    "ndcg_at_5": [
+      0.9729,
+      0.9729
+    ],
+    "faithfulness_proxy": [
+      0.6667,
+      0.6667
+    ],
+    "abstention_correctness": [
+      1.0,
+      1.0
+    ],
+    "citation_validity": [
+      1.0,
+      1.0
+    ],
+    "latency_p95_seconds": [
+      31.9002,
+      29.8514
+    ],
+    "source": "User-provided kubectl logs job/resource-eval output"
+  },
+  "verification_batch_b": {
+    "documents_seen": 15,
+    "indexed": 8,
+    "archived": 2,
+    "quarantined": 5,
+    "chunks_embedded": 10,
+    "verification_embeddings": 8,
+    "quarantine_reasons": {
+      "exact_duplicates": 2,
+      "near_duplicate": 1,
+      "truncated_incomplete": 1,
+      "missing_title": 1
+    }
+  },
+  "incremental_update": {
+    "unchanged_batch_a_chunks_embedded": 0,
+    "unchanged_batch_a_job": "batch-a-repeat-final",
+    "unchanged_batch_a_run": "20261128T131618.016661Z",
+    "unchanged_batch_a_verification_embeddings": 0,
+    "unchanged_batch_a_duration_seconds": 4.5,
+    "deleted_fees_chunks_remaining": 0,
+    "restore_2026_chunks_embedded": 3
+  },
+  "evidence_gaps": [
+    "The batch-a-repeat-final log and terminal screenshot confirm zero chunks embedded and zero verification embeddings.",
+    "Full namespace inventory is shown in Appendix F4; the HPA row is near the screenshot's bottom edge, and its full output was also supplied as terminal text.",
+    "Appendix F2 records a cluster snapshot; Appendix F5 records the evaluation Job at 7m/16Mi and later 1m/16Mi. These are samples, not a measured peak.",
+    "The eight-row human-only run completed against the official-source candidate. It scored recall@5 0.3333 and faithfulness proxy 0.1667; both expected abstentions were correct. This single run was not gated and exposes substantial answer-quality limitations.",
+    "Coverage improved but remained below the configured 85 percent target."
+  ]
+}
