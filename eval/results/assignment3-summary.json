@@ -357,7 +357,7 @@
     "restore_2026_chunks_embedded": 3
   },
   "evidence_gaps": [
-    "The batch-a-repeat-final log was supplied in chat and confirms zero chunks embedded and zero verification embeddings; a terminal screenshot for the appendix is still missing.",
+    "The batch-a-repeat-final log and terminal screenshot confirm zero chunks embedded and zero verification embeddings.",
     "Full namespace inventory is shown in Appendix F4; the HPA row is near the screenshot's bottom edge, and its full output was also supplied as terminal text.",
     "No post-rollback trace screenshot; trace JSONL is retained, and rollback status is shown separately.",
     "Appendix F2 records a cluster snapshot; Appendix F5 records the evaluation Job at 7m/16Mi and later 1m/16Mi. These are samples, not a measured peak.",

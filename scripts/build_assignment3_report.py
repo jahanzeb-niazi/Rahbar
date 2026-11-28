@@ -323,7 +323,7 @@ def build_summary():
             "restore_2026_chunks_embedded": 3,
         },
         "evidence_gaps": [
-            "The batch-a-repeat-final log was supplied in chat and confirms zero chunks embedded and zero verification embeddings; a terminal screenshot for the appendix is still missing.",
+            "The batch-a-repeat-final log and terminal screenshot confirm zero chunks embedded and zero verification embeddings.",
             "Full namespace inventory is shown in Appendix F4; the HPA row is near the screenshot's bottom edge, and its full output was also supplied as terminal text.",
             "No post-rollback trace screenshot; trace JSONL is retained, and rollback status is shown separately.",
             "Appendix F2 records a cluster snapshot; Appendix F5 records the evaluation Job at 7m/16Mi and later 1m/16Mi. These are samples, not a measured peak.",
@@ -379,7 +379,7 @@ def build():
               Spacer(1, 3 * mm), p("Batch B verification", "h2"),
               p("The captured report lists 15 document records: 8 indexed, 2 archived and 5 quarantined. It embedded 10 chunks and 8 verification embeddings. Exact duplicates were rejected by hash; the near duplicate scored 0.9999 and was quarantined. The truncated document failed completeness; the missing-title document failed metadata completeness. The newer 2027 academic rules were indexed and the 2023/2026 editions archived. The injected orientation file was accepted as data, with its instruction-like line removed at query time."),
               p("Incremental update evidence", "h2"),
-              p("The latest unchanged Batch A rerun, Job batch-a-repeat-final (20261128T131618Z), reported chunks_embedded=0 and verification_embeddings=0 in 4.5 seconds. The deletion run reported zero remaining fee chunks; restore indexed three chunks and made academic-rules 2026 active again. The terminal output confirms no-op behavior, but its screenshot and a one-file replacement run were not supplied, so those demonstrations are not fully evidenced in the appendix."),
+              p("The latest unchanged Batch A rerun, Job batch-a-repeat-final (20261128T131618Z), reported chunks_embedded=0 and verification_embeddings=0 in 4.5 seconds. The terminal screenshot is included in Appendix A1-repeat. The deletion run reported zero remaining fee chunks; restore indexed three chunks and made academic-rules 2026 active again. A one-file replacement run was not supplied, so that demonstration is not fully evidenced in the appendix."),
               PageBreak()]
 
     # Page 3: A2 metrics.
@@ -396,8 +396,8 @@ def build():
               ], [32 * mm, 50 * mm, 92 * mm]),
               Spacer(1, 3 * mm), p("Quality choices and data limits", "h2"),
               p("Quality rejects empty or unreadable text; completeness requires title/source/version/page metadata and a matching end marker where configured; recency archives superseded versions; uniqueness checks hashes and embedding similarity. The near-duplicate cutoff is 0.96, so the observed 0.9999 pair was quarantined. The check cannot prove that a syntactically complete document is semantically complete when the source has no trusted checksum or terminator; source-side hashes and expected lengths would reduce that risk."),
-              p("A one-document replacement was not separately captured. The deletion and restore screenshots show per-document counts but do not replace that required test. The final Batch A repeat log confirms no-op behavior, though its terminal screenshot is still absent from the appendix."),
-              p("Evidence: Appendix A1 shows Batch B's verification report; A2 shows deletion and archive restoration. The latest unchanged-run output was supplied in the session; a screenshot is still needed.", "small"),
+              p("A one-document replacement was not separately captured. The deletion and restore screenshots show per-document counts but do not replace that required test. The final Batch A repeat log and screenshot confirm no-op behavior."),
+              p("Evidence: Appendix A1 and A1-repeat show Batch B verification and the unchanged rerun; A2 shows deletion and archive restoration.", "small"),
               PageBreak()]
 
     # Page 4: B.
@@ -515,6 +515,7 @@ def build():
     # Evidence appendix: each user-supplied terminal image is kept unaltered.
     appendix = [
         ("A1", "Batch B verification report with per-document checks, dispositions and chunk counts.", "A1-batch-b-verification.png"),
+        ("A1-repeat", "Unchanged Batch A rerun completes with zero chunks embedded and zero verification embeddings.", "A1-unchanged-batch-a.png"),
         ("B2", "Baseline evaluation summary: embedding, retrieval and answer-level metrics, including both runs.", "B2-baseline-evaluation.png"),
         ("C2-Fail", "Negative control: top-k=1 fails the recall@5 release gate.", "C2-topk1-gate-fail.png"),
         ("C2-Pass", "Candidate: top-k=6 passes the release gate against baseline.", "C2-topk6-gate-pass.png"),
