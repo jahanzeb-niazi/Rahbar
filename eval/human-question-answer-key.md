@@ -1,6 +1,6 @@
 # Human-authored question and answer set
 
-Faizan Ahmed supplied the eight question wordings verbatim. Answers and source locations below were checked against the documents fetched by `corpus/fetch.py`. The current Kubernetes A/B fixture jobs use synthetic documents and do not index most of these official sources; these rows have not yet been evaluated live against the official corpus.
+Faizan Ahmed supplied the eight question wordings verbatim. Answers and source locations below were checked against the documents fetched by `corpus/fetch.py`. The official nine-document corpus has now been indexed into the isolated `rahbar-candidate` collection (877 chunks); the human-only evaluation is still pending.
 
 ## 1. Answerable in intent — fee structure
 
@@ -68,4 +68,4 @@ Faizan Ahmed supplied the eight question wordings verbatim. Answers and source l
 
 ## Evaluation status
 
-All eight rows have `origin: human` in `eval/golden.jsonl`; the earlier rows in `human-question-drafts.jsonl` remain AI-drafted. Q1 is scored as must-abstain because the current source lacks the requested fee. The answer expectations and locations are verified, but the eight rows have not been rerun. Index the official sources in the live Kubernetes collection before claiming the app answered them correctly; the current A/B fixture batches do not contain most of these files.
+All eight rows have `origin: human` in `eval/golden.jsonl` and are also isolated in `eval/golden-human.jsonl`; the earlier rows in `human-question-drafts.jsonl` remain AI-drafted. Q1 is scored as must-abstain because the current source lacks the requested fee. The answers and source locations are verified. The official sources are indexed in the candidate collection, but the human-only evaluation has not yet run; no measured answer-quality claim is made for these questions yet.

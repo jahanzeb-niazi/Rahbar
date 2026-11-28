@@ -245,7 +245,13 @@ def build_summary():
                      "live_queries": 40, "new_questions_added": 6},
         "golden_set": {"total_questions": 33, "human_authored_questions": 8,
                        "human_rows_evaluated": False,
-                       "note": "The eight user-authored rows are source-verified but not rerun; current Kubernetes A/B fixture batches do not index most official source documents used by these questions."},
+                       "note": "The eight user-authored rows are source-verified but the human-only evaluation is pending. Official sources have been indexed in the isolated candidate collection."},
+        "official_corpus_candidate_index": {
+            "job": "human-corpus-index", "status": "Complete", "documents": 9,
+            "manifest_hashes_verified": 9, "chunks_embedded": 877,
+            "duration_seconds": 653.5, "collection": "rahbar-candidate",
+            "source": "User-provided kubectl logs job/human-corpus-index output",
+        },
         "namespace_inventory": {
             "source": "User-provided kubectl -n rahbar get deployments,pods,services,jobs,cronjobs,pvc,configmaps,hpa output",
             "deployments_ready": {"api": "3/3", "api-candidate": "1/1", "redis": "1/1", "ui": "1/1"},
@@ -304,7 +310,7 @@ def build_summary():
             "Full namespace inventory is shown in Appendix F4; the HPA row is near the screenshot's bottom edge, and its full output was also supplied as terminal text.",
             "No post-rollback trace screenshot; trace JSONL is retained, and rollback status is shown separately.",
             "Appendix F2 records a cluster snapshot; Appendix F5 records the evaluation Job at 7m/16Mi and later 1m/16Mi. These are samples, not a measured peak.",
-            "Eight user-authored questions and source-verified answers are in eval/golden.jsonl and eval/human-question-answer-key.md, but they have not been evaluated; the current fixture batches omit most official source documents. Q1 is scored as unanswerable because the fee page does not state a duplicate-degree fee.",
+            "Eight user-authored questions and source-verified answers are in eval/golden.jsonl and eval/golden-human.jsonl. Their official sources are indexed in the candidate collection (9 documents, 877 chunks), but the human-only evaluation is still pending. Q1 is scored as unanswerable because the fee page does not state a duplicate-degree fee.",
             "Human review of eight synthetic golden questions is still not recorded in the checklist.",
             "Coverage improved but remained below the configured 85 percent target.",
         ],
@@ -332,7 +338,7 @@ def build():
               ], [33 * mm, 28 * mm, 113 * mm]),
               Spacer(1, 4 * mm),
               p("Executive summary", "h2"),
-              p("This work adds a Kubernetes RAGOps loop to the existing RAHBAR system: ingestion verification, incremental index updates, offline evaluation, a gated top-k candidate, per-query trace records, and live query coverage checks. The local Minikube demo ran with Ollama using llama3.2:3b for generation and nomic-embed-text for embeddings. The top-k=6 candidate passed the configured quality gate on the baseline snapshot; the top-k=1 negative control failed recall@5. After Batch B changed the active policy, the old golden labels caused retrieval scores to fall; an updated golden set restored the measured retrieval scores. Coverage improved from 47.5% to 62.5%, but did not reach the 85% target. Eight user-authored questions and source-checked expected answers are now included in the 33-row golden set, but those eight have not been evaluated because the current fixture jobs do not index most of their official sources."),
+              p("This work adds a Kubernetes RAGOps loop to the existing RAHBAR system: ingestion verification, incremental index updates, offline evaluation, a gated top-k candidate, per-query trace records, and live query coverage checks. The local Minikube demo ran with Ollama using llama3.2:3b for generation and nomic-embed-text for embeddings. The top-k=6 candidate passed the configured quality gate on the baseline snapshot; the top-k=1 negative control failed recall@5. After Batch B changed the active policy, the old golden labels caused retrieval scores to fall; an updated golden set restored the measured retrieval scores. Coverage improved from 47.5% to 62.5%, but did not reach the 85% target. Eight user-authored questions and source-checked answers are in the 33-row golden set and separate eight-row human suite. The nine official corpus sources are now indexed as 877 chunks in the isolated candidate; evaluation of the human suite remains pending."),
               note("Interpret results with the stated evidence limits: run values below are transcribed from Kubernetes Job logs and screenshots. The raw timestamped Job JSON files were not copied from the PVC. No numbers are invented to fill missing measurements.", AMBER),
               p("Implementation snapshot", "h2"),
               p("Repository: https://github.com/jahanzeb-niazi/Rahbar (Assignment 03 branch). The serving namespace is rahbar. At capture, the live API Deployment was 3/3 ready; api-candidate was 1/1 ready; Chroma, Redis and UI were Running. See Appendix F1."),
@@ -369,6 +375,7 @@ def build():
                   ["Delete fees", "chunks_embedded=0; fees count=0", "No fee chunks remained in the serving collection after deletion."],
                   ["Restore 2026 rules", "3 chunks embedded; 2026 indexed, 2027 archived", "Archived version restored with an explicit version override."],
                   ["Batch B", "13 accepted chunks in candidate collection; 10 newly embedded", "Existing vectors reused; new content appended after checks."],
+                  ["Official corpus", "9 documents hash-verified; 877 chunks embedded in 653.5 s", "Indexed to the isolated rahbar-candidate collection for the human Q&A run."],
               ], [32 * mm, 50 * mm, 92 * mm]),
               Spacer(1, 3 * mm), p("Quality choices and data limits", "h2"),
               p("Quality rejects empty or unreadable text; completeness requires title/source/version/page metadata and a matching end marker where configured; recency archives superseded versions; uniqueness checks hashes and embedding similarity. The near-duplicate cutoff is 0.96, so the observed 0.9999 pair was quarantined. The check cannot prove that a syntactically complete document is semantically complete when the source has no trusted checksum or terminator; source-side hashes and expected lengths would reduce that risk."),
@@ -378,7 +385,7 @@ def build():
 
     # Page 4: B.
     story += [p("3. Offline evaluation (Part B)", "h1"),
-              p("The suite records module, retrieval and answer-level measurements twice with seed 42. The captured scores below used the original 25-question evaluation set and do not include the eight human-authored rows appended to eval/golden.jsonl (33 total now). Their answers and sources were checked against official documents and are listed in Appendix H, but they have not been evaluated against the live app: current A/B fixture jobs use synthetic documents and omit most of these sources. The Q&A appendix is therefore a verified answer key, not a claim of measured app accuracy. Human review of eight synthetic questions also remains to be recorded."),
+              p("The suite records module, retrieval and answer-level measurements twice with seed 42. The captured scores below used the original 25-question evaluation set and do not include the eight human-authored rows appended to eval/golden.jsonl (33 total now). Their answers and sources were checked against official documents and are listed in Appendix H. The nine official corpus sources have since been indexed as 877 chunks into the isolated candidate collection; a human-only evaluation file, eval/golden-human.jsonl, is prepared but has not yet been run. The Q&A appendix is therefore a verified answer key, not a claim of measured app accuracy. Human review of eight synthetic questions also remains to be recorded."),
               table([
                   ["Level / metric", "Run 1", "Run 2", "Reading"],
                   ["Embedding paraphrase cosine", "0.7746", "0.7746", "Mean positive-pair similarity."],
@@ -483,7 +490,7 @@ def build():
               p("(e) The hardest paper idea was coupling a changing data lake with a stable test set. We used separate candidate collections and updated labels to expose drift. (f) Kubernetes responsibilities: Job writes vectors, CronJob schedules ingestion, PVC stores data/results/traces, ConfigMap carries thresholds, Deployments serve API/UI, Service routes traffic, StatefulSet preserves Chroma identity and storage, and rollout status/undo controls release."),
               p("Contribution and AI statement", "h2"),
               p("Faizan Ahmed executed the local Kubernetes experiments, captured the submitted evidence and maintained the Assignment 03 branch fixes. Jahanzeb Arfan's Assignment 02 RAHBAR system is the starting point; specific Assignment 03 task allocation was not independently provided. The five local Assignment 03 commits currently visible in the branch are attributed to Faizan Ahmed. AI assistance was used for code and report drafting; the group must review the implementation, metrics and explanations and be prepared to explain them at the demo.", "small"),
-              p("Conclusion: top-k=6 passed its baseline gate and the failed live configuration was rolled back. Batch verification, tracing and drift experiments ran on Kubernetes. Eight human-authored questions with source-verified answers are included, but remain unevaluated until their official sources are indexed in the cluster; Q1 correctly requires abstention because the fee is absent from the source. Eight synthetic questions still need a documented human review. Other evidence gaps are a screenshot of the unchanged run, a post-rollback trace screenshot, and per-Job peak resource readings. Coverage is still below 85%.", "small"),
+              p("Conclusion: top-k=6 passed its baseline gate and the failed live configuration was rolled back. Batch verification, tracing and drift experiments ran on Kubernetes. Eight human-authored questions with source-verified answers are included; their nine official sources are indexed into the candidate collection, but the human-only evaluation remains to run. Q1 correctly requires abstention because the fee is absent from the source. Eight synthetic questions still need a documented human review. Other evidence gaps are a screenshot of the unchanged run, a post-rollback trace screenshot, and per-Job peak resource readings. Coverage is still below 85%.", "small"),
               p("References: Assignment 03 handout, CS4032 Fall 2026. Xiwei Xu et al., RAGOps: Operating and Managing Retrieval-Augmented Generation Pipelines, arXiv:2506.03401 (2025), https://arxiv.org/abs/2506.03401.", "tiny"),
               PageBreak()]
 

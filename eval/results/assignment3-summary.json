@@ -198,7 +198,17 @@
     "total_questions": 33,
     "human_authored_questions": 8,
     "human_rows_evaluated": false,
-    "note": "The eight user-authored rows are source-verified but not rerun; current Kubernetes A/B fixture batches do not index most official source documents used by these questions."
+    "note": "The eight user-authored rows are source-verified but the human-only evaluation is pending. Official sources have been indexed in the isolated candidate collection."
+  },
+  "official_corpus_candidate_index": {
+    "job": "human-corpus-index",
+    "status": "Complete",
+    "documents": 9,
+    "manifest_hashes_verified": 9,
+    "chunks_embedded": 877,
+    "duration_seconds": 653.5,
+    "collection": "rahbar-candidate",
+    "source": "User-provided kubectl logs job/human-corpus-index output"
   },
   "namespace_inventory": {
     "source": "User-provided kubectl -n rahbar get deployments,pods,services,jobs,cronjobs,pvc,configmaps,hpa output",
@@ -325,7 +335,7 @@
     "Full namespace inventory is shown in Appendix F4; the HPA row is near the screenshot's bottom edge, and its full output was also supplied as terminal text.",
     "No post-rollback trace screenshot; trace JSONL is retained, and rollback status is shown separately.",
     "Appendix F2 records a cluster snapshot; Appendix F5 records the evaluation Job at 7m/16Mi and later 1m/16Mi. These are samples, not a measured peak.",
-    "Eight user-authored questions and source-verified answers are in eval/golden.jsonl and eval/human-question-answer-key.md, but they have not been evaluated; the current fixture batches omit most official source documents. Q1 is scored as unanswerable because the fee page does not state a duplicate-degree fee.",
+    "Eight user-authored questions and source-verified answers are in eval/golden.jsonl and eval/golden-human.jsonl. Their official sources are indexed in the candidate collection (9 documents, 877 chunks), but the human-only evaluation is still pending. Q1 is scored as unanswerable because the fee page does not state a duplicate-degree fee.",
     "Human review of eight synthetic golden questions is still not recorded in the checklist.",
     "Coverage improved but remained below the configured 85 percent target."
   ]
