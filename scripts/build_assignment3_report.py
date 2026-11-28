@@ -246,6 +246,12 @@ def build_summary():
         "golden_set": {"total_questions": 33, "human_authored_questions": 8,
                        "human_rows_evaluated": True,
                        "note": "The eight user-authored rows were evaluated once against the isolated official-source candidate collection; measured results are reported separately from the synthetic gate runs."},
+        "synthetic_question_review": {
+            "status": "Complete", "date": "2026-11-28", "rows_reviewed": 8,
+            "reviewers": {"FA": ["a1", "a2", "a3", "a4", "a6"],
+                          "JA": ["a8", "a10", "a13"]},
+            "source": "Group-provided completed review checklist",
+        },
         "human_question_evaluation": {
             "job": "human-questions", "status": "Complete", "rows": 8,
             "repeat_count": 1, "gate_checked": False,
@@ -325,10 +331,8 @@ def build_summary():
         "evidence_gaps": [
             "The batch-a-repeat-final log and terminal screenshot confirm zero chunks embedded and zero verification embeddings.",
             "Full namespace inventory is shown in Appendix F4; the HPA row is near the screenshot's bottom edge, and its full output was also supplied as terminal text.",
-            "No post-rollback trace screenshot; trace JSONL is retained, and rollback status is shown separately.",
             "Appendix F2 records a cluster snapshot; Appendix F5 records the evaluation Job at 7m/16Mi and later 1m/16Mi. These are samples, not a measured peak.",
             "The eight-row human-only run completed against the official-source candidate. It scored recall@5 0.3333 and faithfulness proxy 0.1667; both expected abstentions were correct. This single run was not gated and exposes substantial answer-quality limitations.",
-            "Human review of eight synthetic golden questions is still not recorded in the checklist.",
             "Coverage improved but remained below the configured 85 percent target.",
         ],
     }
@@ -452,7 +456,7 @@ def build():
                   ["Trace replay", "traces/inspect_trace.py prints the exact evidence context and prompt by trace ID."],
               ], [42 * mm, 132 * mm]),
               Spacer(1, 3 * mm), p("Observed trace and injection test", "h2"),
-              p("Trace ad37b78a93be4b8b8d5fd12d668fdc90 answered the orientation question from orientation.md / Orientation check-in, page 1, with score 0.8575. It used nomic-embed-text, the candidate collection generation, llama3.2:3b, and recorded an injection guardrail action: one instruction-like line was removed from orientation-md-0000. The trace JSONL is retained under traces/. The terminal screenshot shows the reconstructed prompt/context; a full-trace terminal screenshot was not supplied."),
+              p("Trace ad37b78a93be4b8b8d5fd12d668fdc90 answered the orientation question from orientation.md / Orientation check-in, page 1, with score 0.8575. It used nomic-embed-text, the candidate collection generation, llama3.2:3b, and recorded an injection guardrail action: one instruction-like line was removed from orientation-md-0000. A second trace, fd8a15c1864f441ea1cbf8026f241508, was captured after the live API rollout recovered: the query 'How much is the BS fee per credit hour?' was answered 'Rs. 12,000' from fee-structure-page.html / Tuition Fee, page 1. Appendix D4 includes the live answer and its reconstructed trace. This is a traceability demonstration against the live collection; the synthetic fixture's separate 10,000 PKR expected value is not used as its answer key."),
               p("Five-line trace-only root cause (trace b43ca9aa328549079dd43e28bfee1021):", "h2"),
               table([
                   ["1", "The query asked how many lectures were needed before finals; the answer was a fallback abstention."],
@@ -507,8 +511,8 @@ def build():
               p("(a) Uniqueness caught the most seeded problems: two exact duplicates and one near duplicate. The truncation and missing-title inputs failed completeness. We did not test a valid-looking but semantically partial file; source hashes or expected lengths would help. (b) Embedding gap and determinism looked stable, while using old labels after Batch B produced recall@5=0.4 and faithfulness=0.35; updating the labels restored scores. (c) Superseded versions were archived. Deleting them would prevent restoration and weaken historical citation provenance. (d) Faithfulness proxy is least trusted because phrase matching and citation presence are not human semantic review."),
               p("(e) The hardest paper idea was coupling a changing data lake with a stable test set. We used separate candidate collections and updated labels to expose drift. (f) Kubernetes responsibilities: Job writes vectors, CronJob schedules ingestion, PVC stores data/results/traces, ConfigMap carries thresholds, Deployments serve API/UI, Service routes traffic, StatefulSet preserves Chroma identity and storage, and rollout status/undo controls release."),
               p("Contribution and AI statement", "h2"),
-              p("Faizan Ahmed executed the local Kubernetes experiments, captured the submitted evidence and maintained the Assignment 03 branch fixes. Jahanzeb Arfan's Assignment 02 RAHBAR system is the starting point; specific Assignment 03 task allocation was not independently provided. The five local Assignment 03 commits currently visible in the branch are attributed to Faizan Ahmed. AI assistance was used for code and report drafting; the group must review the implementation, metrics and explanations and be prepared to explain them at the demo.", "small"),
-              p("Conclusion: top-k=6 passed its baseline gate and the failed live configuration was rolled back. Batch verification, tracing and drift experiments ran on Kubernetes. The eight-question human-only run completed but scored poorly (recall@5 0.3333; faithfulness proxy 0.1667); inspection showed missed evidence and incomplete answers. Both expected abstentions were correct. Eight synthetic questions still need documented human review. Evidence gaps include a screenshot of the unchanged run, a post-rollback trace screenshot, and per-Job peak resource readings. Coverage remains below 85%.", "small"),
+              p("Faizan Ahmed executed the local Kubernetes experiments, captured the submitted evidence and maintained the Assignment 03 branch fixes. Jahanzeb Arfan's Assignment 02 RAHBAR system is the starting point. The group-provided review checklist records FA reviewing a1/a2/a3/a4/a6 and JA reviewing a8/a10/a13 on 28 November 2026. AI assistance was used for code and report drafting; the group should be prepared to explain the implementation, metrics and limitations at the demo.", "small"),
+              p("Conclusion: top-k=6 passed its baseline gate and the failed live configuration was rolled back. Batch verification, tracing and drift experiments ran on Kubernetes. The eight-question human-only run completed but scored poorly (recall@5 0.3333; faithfulness proxy 0.1667); inspection showed missed evidence and incomplete answers. Both expected abstentions were correct. The group review of all eight synthetic questions is recorded in Appendix I. The supplied screenshot evidence now includes the unchanged run and a post-rollback live trace. Remaining evidence limits are point-in-time resource samples rather than per-Job peaks, no one-file replacement run, and coverage below 85%.", "small"),
               p("References: Assignment 03 handout, CS4032 Fall 2026. Xiwei Xu et al., RAGOps: Operating and Managing Retrieval-Augmented Generation Pipelines, arXiv:2506.03401 (2025), https://arxiv.org/abs/2506.03401.", "tiny"),
               PageBreak()]
 
@@ -535,6 +539,8 @@ def build():
         ("D1-Copy", "Trace JSONL copied from the live pod to the local trace folder.", "D1-copy-trace.png"),
         ("D2", "Trace inspector reconstructs the exact evidence context and prompt for a trace ID.", "D2-reconstructed-context-prompt.png"),
         ("D3", "Prometheus metrics endpoint reached through kubectl port-forward.", "D3-metrics-endpoint.png"),
+        ("D4-Response", "Successful live query after the API rollout recovered; answer cites the retrieved tuition-fee section.", "D4-post-rollback-answer.png"),
+        ("D4-Trace", "Trace ID resolves to the same live query, evidence context and citation.", "D4-post-rollback-trace.png"),
     ]
     for code, caption, filename in appendix:
         story.extend(screenshot_page(code, caption, filename))
@@ -574,6 +580,19 @@ def build():
         story += [p(title, "h2"), p(f"<b>Question:</b> {question}<br/><b>Expected answer:</b> {answer}<br/><b>Source:</b> {source}", "small")]
         if index == 3:
             story.append(PageBreak())
+
+    story += [PageBreak(), p("Appendix I. Group review of synthetic questions", "h1"),
+              p("The completed checklist was supplied by the group on 28 November 2026. FA reviewed five rows and JA reviewed three rows against the cited synthetic corpus passages. The synthetic origin labels remain unchanged.", "body"),
+              table([["ID", "Expected answer", "Source passage", "Reviewer / date", "Review"],
+                     ["a1", "80 percent", "academic-rules-2026.md, 1. Attendance", "FA / 28 Nov 2026", "Yes"],
+                     ["a2", "Documented medical reasons", "academic-rules-2026.md, 1. Attendance", "FA / 28 Nov 2026", "Yes"],
+                     ["a3", "FA", "academic-rules-2026.md, 1. Attendance", "FA / 28 Nov 2026", "Yes"],
+                     ["a4", "Below 2.00 CGPA", "academic-rules-2026.md, 2. Academic warning", "FA / 28 Nov 2026", "Yes"],
+                     ["a6", "Any course may be repeated", "academic-rules-2026.md, 3. Repeating a course", "FA / 28 Nov 2026", "Yes"],
+                     ["a8", "PKR 10,000 per credit hour", "fees-2026.md, 1. Tuition", "JA / 28 Nov 2026", "Yes (BS rate)"],
+                     ["a10", "PKR 3,000", "fees-2026.md, 2. Other charges", "JA / 28 Nov 2026", "Yes (late registration)"],
+                     ["a13", "Full tuition refund within first 10 days", "fees-2026.md, 3. Refunds", "JA / 28 Nov 2026", "Yes"]],
+                    [12 * mm, 43 * mm, 55 * mm, 34 * mm, 30 * mm])]
 
     doc = ReportDoc(PDF_PATH)
     doc.build(story)

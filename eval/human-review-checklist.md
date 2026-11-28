@@ -12,17 +12,18 @@ has been evaluated once; that run does not count as review of these synthetic ro
 
 | ID | Expected answer | Source passage to inspect | Reviewer initials/date | Correct? / notes |
 | --- | --- | --- | --- | --- |
-| a1 | 80 percent | academic-rules-2026.md, 1. Attendance |  |  |
-| a2 | Documented medical reasons | academic-rules-2026.md, 1. Attendance |  |  |
-| a3 | FA | academic-rules-2026.md, 1. Attendance |  |  |
-| a4 | Below 2.00 CGPA | academic-rules-2026.md, 2. Academic warning |  |  |
-| a6 | Any course may be repeated | academic-rules-2026.md, 3. Repeating a course |  |  |
-| a8 | PKR 10,000 per credit hour | fees-2026.md, 1. Tuition |  |  |
-| a10 | PKR 3,000 | fees-2026.md, 2. Other charges |  |  |
-| a13 | Full tuition refund within the first 10 days | fees-2026.md, 3. Refunds |  |  |
+| a1 | 80 percent | academic-rules-2026.md, 1. Attendance | FA, 28 Nov 2026 | Yes |
+| a2 | Documented medical reasons | academic-rules-2026.md, 1. Attendance | FA, 28 Nov 2026 | Yes |
+| a3 | FA | academic-rules-2026.md, 1. Attendance | FA, 28 Nov 2026 | Yes |
+| a4 | Below 2.00 CGPA | academic-rules-2026.md, 2. Academic warning | FA, 28 Nov 2026 | Yes |
+| a6 | Any course may be repeated | academic-rules-2026.md, 3. Repeating a course | FA, 28 Nov 2026 | Yes |
+| a8 | PKR 10,000 per credit hour | fees-2026.md, 1. Tuition | JA, 28 Nov 2026 | Yes (BS rate) |
+| a10 | PKR 3,000 | fees-2026.md, 2. Other charges | JA, 28 Nov 2026 | Yes (late registration) |
+| a13 | Full tuition refund within the first 10 days | fees-2026.md, 3. Refunds | JA, 28 Nov 2026 | Yes |
 
-After review, preserve the synthetic origin label. Human review and human authorship are
-different claims. The human-authored set is present and evaluated separately; measured
-answer-quality limitations are documented in `human-question-answer-key.md`. The eight
-entries in `human-question-drafts.jsonl` remain AI-drafted candidates and do not count as
-human-authored questions.
+Review recorded from the group checklist supplied on 28 November 2026: FA reviewed a1,
+a2, a3, a4 and a6; JA reviewed a8, a10 and a13. Preserve the synthetic origin label.
+Human review and human authorship are different claims. The human-authored set is present
+and evaluated separately; measured answer-quality limitations are documented in
+`human-question-answer-key.md`. The eight entries in `human-question-drafts.jsonl` remain
+AI-drafted candidates and do not count as human-authored questions.
