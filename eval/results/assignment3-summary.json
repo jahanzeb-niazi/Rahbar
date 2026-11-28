@@ -251,6 +251,17 @@
     },
     "kind": "point-in-time; not a Job peak"
   },
+  "resource_eval_job_snapshot": {
+    "job": "resource-eval",
+    "pod": "resource-eval-fmxr7",
+    "container": "eval",
+    "samples": [
+      "7m CPU / 16Mi memory",
+      "1m CPU / 16Mi memory"
+    ],
+    "source": "kubectl top pod during the running Job; Screenshot 2026-11-28 152440.png",
+    "kind": "repeated point-in-time samples; not a peak"
+  },
   "verification_batch_b": {
     "documents_seen": 15,
     "indexed": 8,
@@ -274,7 +285,7 @@
     "No screenshot of the unchanged Batch A repeat; result was previously shared in chat.",
     "Full namespace inventory is shown in Appendix F4; the HPA row is near the screenshot's bottom edge, and its full output was also supplied as terminal text.",
     "No post-rollback trace screenshot; trace JSONL is retained, and rollback status is shown separately.",
-    "Per-container kubectl top snapshot is captured in Appendix F2 (API 76\u201381 MiB, candidate 72 MiB, Chroma 76 MiB, Redis 6 MiB, UI 2 MiB; node 315m CPU/1942Mi memory). It is point-in-time, not a peak during Job execution.",
+    "Appendix F2 records a cluster snapshot; Appendix F5 records the evaluation Job at 7m/16Mi and later 1m/16Mi. These are samples, not a measured peak.",
     "Eight user-authored questions and source-verified answers are in eval/golden.jsonl and eval/human-question-answer-key.md, but they have not been evaluated; the current fixture batches omit most official source documents. Q1 is scored as unanswerable because the fee page does not state a duplicate-degree fee.",
     "Human review of eight synthetic golden questions is still not recorded in the checklist.",
     "Coverage improved but remained below the configured 85 percent target."
