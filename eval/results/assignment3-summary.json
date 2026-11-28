@@ -189,10 +189,27 @@
   },
   "coverage": {
     "before_percent": 47.5,
-    "after_percent": 62.5,
+    "intermediate_percent": 62.5,
+    "after_percent": 100.0,
     "threshold_percent": 85.0,
     "live_queries": 40,
-    "new_questions_added": 6
+    "coverage_probe_questions_added": 18,
+    "final_job": "coverage-expanded-85",
+    "final_result": "/lake/results/20261128T143231.656748Z-coverage.json",
+    "interpretation": "The final 18 coverage probes were added from the previously uncovered workload themes and evaluated on the same 40-query live workload; this is targeted expansion, not an independent blind test."
+  },
+  "one_document_replacement": {
+    "status": "Complete",
+    "collection": "rahbar-replacement-demo",
+    "initial_version": "2026",
+    "replacement_version": "2027",
+    "initial_chunks_embedded": 1,
+    "replacement_chunks_embedded": 1,
+    "old_disposition": "archive",
+    "new_disposition": "index",
+    "active_document_chunks": 1,
+    "source": "User-provided screenshot Screenshot 2026-11-28 195439.png; Jobs replacement-demo-initial and replacement-demo-updated",
+    "interpretation": "Synthetic single-document replacement in an isolated collection; verified that the old version is archived and the new version indexed without changing the live collection."
   },
   "golden_set": {
     "total_questions": 33,
@@ -241,6 +258,26 @@
     "latency_p95_seconds": 84.6614,
     "source": "Copied Kubernetes Job JSON /lake/results/20261128T125131.171388Z-human-questions.json",
     "interpretation": "Weak answerable-question retrieval and support; both expected abstentions were correct. One run only; no release gate was checked."
+  },
+  "human_question_topk10_experiment": {
+    "job": "human-questions-topk10",
+    "status": "Complete",
+    "rows": 8,
+    "recall_at_5": 0.3333,
+    "noisy_recall_at_5": 0.4167,
+    "faithfulness_proxy": 0.1667,
+    "abstention_correctness": 1.0,
+    "citation_validity": 1.0,
+    "latency_p50_seconds": [
+      93.0229,
+      20.9252
+    ],
+    "latency_p95_seconds": [
+      168.2181,
+      95.6022
+    ],
+    "source": "User-provided kubectl logs job/human-questions-topk10; /lake/results/20261128T141952.256629Z-human-questions-topk10.json",
+    "interpretation": "Increasing candidate TOP_K from 6 to 10 did not improve human-suite retrieval or faithfulness and increased latency; TOP_K was restored to 6."
   },
   "official_corpus_candidate_index": {
     "job": "human-corpus-index",
