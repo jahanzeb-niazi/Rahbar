@@ -262,6 +262,45 @@
     "source": "kubectl top pod during the running Job; Screenshot 2026-11-28 152440.png",
     "kind": "repeated point-in-time samples; not a peak"
   },
+  "resource_eval_job_results": {
+    "status": "Complete",
+    "duration_minutes": 18,
+    "golden": "golden-batch-b.jsonl",
+    "endpoint": "api-candidate:8000",
+    "recall_at_3": [
+      0.9524,
+      0.9524
+    ],
+    "recall_at_5": [
+      1.0,
+      1.0
+    ],
+    "mrr": [
+      0.9643,
+      0.9643
+    ],
+    "ndcg_at_5": [
+      0.9729,
+      0.9729
+    ],
+    "faithfulness_proxy": [
+      0.6667,
+      0.6667
+    ],
+    "abstention_correctness": [
+      1.0,
+      1.0
+    ],
+    "citation_validity": [
+      1.0,
+      1.0
+    ],
+    "latency_p95_seconds": [
+      31.9002,
+      29.8514
+    ],
+    "source": "User-provided kubectl logs job/resource-eval output"
+  },
   "verification_batch_b": {
     "documents_seen": 15,
     "indexed": 8,
